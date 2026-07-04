@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: sentinel-backend
+    env: docker
+    region: oregon
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: ALLOWED_ORIGINS
+        value: '["https://your-vercel-domain.vercel.app"]'
+      - key: GROQ_API_KEY
+        sync: false
+    disk:
+      name: sentinel-data
+      mountPath: /app/data
+      sizeGB: 1

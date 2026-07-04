@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased min-h-screen font-sans;
+  }
+}
+
+/* Recharts Custom Styling for Dark Theme */
+.recharts-default-tooltip {
+  @apply !bg-card !border-border !rounded-md shadow-lg;
+}
+
+.recharts-tooltip-item {
+  @apply !text-foreground;
+}
+
+.recharts-tooltip-label {
+  @apply !text-mutedForeground mb-1;
+}
+
+/* Glassmorphism utility */
+.glass {
+  @apply bg-card/80 backdrop-blur-md border border-border;
+}

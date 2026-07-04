@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - ENVIRONMENT=production
+      - ALLOWED_ORIGINS=["http://localhost:5173", "http://localhost:8080"]
+      - GROQ_API_KEY=${GROQ_API_KEY:-your_groq_api_key_here}
+    volumes:
+      - sentinel-data:/app/data
+      - sentinel-uploads:/app/uploads
+      - sentinel-sample:/app/sample_data
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        # In a real deployed environment, this is injected during build.
+        # For local compose, we point it to the exposed backend service.
+        VITE_API_URL: http://localhost:8000/api/v1
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  sentinel-data:
+  sentinel-uploads:
+  sentinel-sample:
