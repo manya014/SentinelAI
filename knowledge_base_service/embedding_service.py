@@ -36,7 +36,7 @@ class EmbeddingService:
             logger.info(
                 "Loading embedding model: %s", settings.EMBEDDING_MODEL_NAME
             )
-            self._model = SentenceTransformer(settings.EMBEDDING_MODEL_NAME)
+            self._model = SentenceTransformer(settings.EMBEDDING_MODEL_NAME, device='cpu')
             logger.info("Embedding model loaded successfully.")
         return self._model
 
